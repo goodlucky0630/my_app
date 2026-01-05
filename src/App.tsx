@@ -1,26 +1,23 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Sidebar from "./components/Sidebar/Sidebar";
+import Content from "./components/Content/Content";
+import "./App.css";
 
-function App() {
+const App: React.FC = () => {
+  const [selectedItem, setSelectedItem] = useState("Home");
+
+  const items = ["Home", "Profile", "Settings", "About"];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <Sidebar
+        items={items}
+        selectedItem={selectedItem}
+        onSelect={setSelectedItem}
+      />
+      <Content selectedItem={selectedItem} />
     </div>
   );
-}
+};
 
 export default App;
